@@ -1,22 +1,41 @@
 package org.example.Entities;
 
 import org.example.Entities.Types.Status;
-
+import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+@Entity
+@Table(name = "purchase_plans")
 public class PurchasePlanEntity extends BaseEntity{
 
+    @Column(name = "plan_name", nullable = false)
     private String PlanName;
 
+    @Column(name = "date", nullable = false)
     private LocalDate Date;
 
+
+    @Column(name = "price", nullable = false)
     private Float Price;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
     private Status Status;
 
+    @Column(name = "comments", length = 1000)
     private String Comments;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "provider_id", nullable = false)
     private ProviderEntity Provider;
+
+    @OneToMany(mappedBy = "purchasePlan", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<PurchaseRequestPurchasePlanEntity> RequestLinks = new ArrayList<>();
+
+    @OneToOne(mappedBy = "purchasePlan", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private OrderEntity Order;
 
     public PurchasePlanEntity() {super();}
 
@@ -79,4 +98,12 @@ public class PurchasePlanEntity extends BaseEntity{
     public void setProvider(ProviderEntity provider) {
         Provider = provider;
     }
+
+    public List<PurchaseRequestPurchasePlanEntity> getRequestLinks() { return RequestLinks; }
+
+    public void setRequestLinks(List<PurchaseRequestPurchasePlanEntity> requestLinks) { RequestLinks = requestLinks; }
+
+    public OrderEntity getOrder() { return Order; }
+
+    public void setOrder(OrderEntity order) { Order = order; }
 }

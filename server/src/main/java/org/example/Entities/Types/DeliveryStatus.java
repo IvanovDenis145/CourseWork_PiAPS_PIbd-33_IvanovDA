@@ -1,9 +1,9 @@
 package org.example.Entities.Types;
 
 public enum DeliveryStatus {
-
-    OnTheWay,
-    Delivered,
-    Delayed,
-    Cancelled
+    Pending,      // Ожидает отправки
+    OnTheWay,     // В пути
+    Delivered,    // Доставлен
+    Delayed,      // Задержан
+    Cancelled     // Отменен
 }

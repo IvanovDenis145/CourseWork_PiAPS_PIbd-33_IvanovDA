@@ -1,19 +1,21 @@
 package org.example.Entities;
 
-
+import jakarta.persistence.*;
 import java.util.UUID;
 
 public abstract class BaseEntity {
-
-    protected UUID Id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", updatable = false, nullable = false)
+    protected UUID id;
 
     protected BaseEntity() {}
 
     public UUID getId() {
-        return Id;
+        return id;
     }
 
-    public void setId(UUID Id) {
-        this.Id = Id;
+    public void setId(UUID id) {
+        this.id = id;
     }
 }

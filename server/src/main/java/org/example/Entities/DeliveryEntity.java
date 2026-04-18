@@ -1,23 +1,35 @@
 package org.example.Entities;
 
+import jakarta.persistence.*;
 import org.example.Entities.Types.DeliveryStatus;
 
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "deliveries")
 public class DeliveryEntity extends BaseEntity{
 
+    @Column(name = "delivery_name", nullable = false)
     private String DeliveryName;
 
+    @Column(name = "products_quantity", nullable = false)
     private int ProductsQuantity;
 
+    @Column(name = "all_price", nullable = false)
     private Float AllPrice;
 
+    @Column(name = "date", nullable = false)
     private LocalDate Date;
 
+    @Column(name = "delivery_time", nullable = false)
     private LocalDate DeliveryTime;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
     private DeliveryStatus Status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id", nullable = false)
     private OrderEntity Order;
 
     public DeliveryEntity() {super();}

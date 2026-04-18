@@ -1,0 +1,89 @@
+plugins {
+    id "java"
+    id "org.springframework.boot" version "3.5.6"
+    id "io.spring.dependency-management" version "1.1.7"
+    id "com.github.node-gradle.node" version "7.1.0" apply false
+    id "org.liquibase.gradle" version "2.2.2" apply false
+}
+
+group = "org.example"
+version = "1.0-SNAPSHOT"
+
+defaultTasks "bootRun"
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    springdocVersion = "2.8.11"
+    h2Version = "2.4.240"
+    postgresVersion = "42.7.8"
+    liquibaseVersion = "4.33.0"
+    mockitoVersion = "5.19.0"
+    springProfiles = []
+
+    currentProfiles = springProfiles.join(",")
+    logger.quiet("Active profiles: ${currentProfiles}")
+}
+
+configurations {
+    mockitoAgent
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-validation"
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-actuator"
+
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
+
+    implementation "org.liquibase:liquibase-core:${liquibaseVersion}"
+
+    runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    testImplementation(platform("org.junit:junit-bom:6.0.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "com.h2database:h2:${h2Version}"
+    mockitoAgent("org.mockito:mockito-core:${mockitoVersion}") {
+        transitive = false
+    }
+}
+
+bootRun {
+    def launchArgs = ["--spring.profiles.active=${currentProfiles}"]
+
+    if (project.hasProperty("args")) {
+        launchArgs.addAll(project.args.tokenize())
+    }
+
+    args = launchArgs
+
+    logger.lifecycle("Starting with arguments: ${launchArgs}")
+
+    jvmArgs = [
+            "-Xmx512m",
+            "-Xms256m",
+            "-Dfile.encoding=UTF-8"
+    ]
+
+    systemProperties = System.properties
+}
+
+tasks.test {
+    useJUnitPlatform()
+    jvmArgs += "-Xshare:off"
+    jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
+    systemProperty "spring.profiles.active", "test"
+}

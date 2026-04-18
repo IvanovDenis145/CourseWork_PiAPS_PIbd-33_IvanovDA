@@ -1,18 +1,32 @@
 package org.example.Entities;
 
+import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+@Entity
+@Table(name = "orders")
 public class OrderEntity extends BaseEntity{
 
+    @Column(name = "order_name", nullable = false)
     private String OrderName;
 
+    @Column(name = "products_quantity", nullable = false)
     private int ProductsQuantity;
 
+    @Column(name = "all_price", nullable = false)
     private Float AllPrice;
 
+    @Column(name = "date", nullable = false)
     private LocalDate Date;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "purchase_plan_id", nullable = false)
     private PurchasePlanEntity PurchasePlan;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<DeliveryEntity> Deliveries = new ArrayList<>();
 
     public OrderEntity() {super();}
 
@@ -65,4 +79,8 @@ public class OrderEntity extends BaseEntity{
     public void setPurchasePlan(PurchasePlanEntity purchasePlan) {
         PurchasePlan = purchasePlan;
     }
+
+    public List<DeliveryEntity> getDeliveries() { return Deliveries; }
+
+    public void setDeliveries(List<DeliveryEntity> deliveries) { Deliveries = deliveries; }
 }

@@ -2,21 +2,40 @@ package org.example.Entities;
 
 import org.example.Entities.Types.Product_Type;
 import org.example.Entities.Types.Status;
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
+@Entity
+@Table(name = "purchase_requests")
 public class PurchaseRequestEntity extends BaseEntity{
+
+    @Column(name = "product_name", nullable = false)
     private String ProductName;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "product_type", nullable = false)
     private Product_Type Product_type;
 
+    @Column(name = "price", nullable = false)
     private Float Price;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
     private Status Status;
 
+    @Column(name = "image")
     private String Image;
 
+    @Column(name = "comments", length = 1000)
     private String Comments;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "division_id", nullable = false)
     private DivisionEntity Division;
+
+    @OneToMany(mappedBy = "purchaseRequest", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<PurchaseRequestPurchasePlanEntity> PlanLinks = new ArrayList<>();
 
     public PurchaseRequestEntity() {super();}
 
@@ -87,4 +106,8 @@ public class PurchaseRequestEntity extends BaseEntity{
     public void setDivision(DivisionEntity division){
         Division = division;
     }
+
+    public List<PurchaseRequestPurchasePlanEntity> getPlanLinks() { return PlanLinks; }
+
+    public void setPlanLinks(List<PurchaseRequestPurchasePlanEntity> planLinks) { PlanLinks = planLinks; }
 }
