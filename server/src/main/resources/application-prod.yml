@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/procurement_db
+    username: procurement
+    password: procurement_pass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate   # схема управляется Liquibase
+    show-sql: false
+  liquibase:
+    contexts: prod
+
+logging:
+  level:
+    org.example: INFO
+    org.springframework.web: WARN

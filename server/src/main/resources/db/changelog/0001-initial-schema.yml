@@ -1,0 +1,446 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0001-create-divisions
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: divisions
+      changes:
+        - createTable:
+            tableName: divisions
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: division_type
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 0002-create-providers
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: providers
+      changes:
+        - createTable:
+            tableName: providers
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: provider_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: avatar
+                  type: varchar(500)
+              - column:
+                  name: average_estimation
+                  type: double precision
+              - column:
+                  name: product_type
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 0003-create-estimations
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: estimations
+      changes:
+        - createTable:
+            tableName: estimations
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: value
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: varchar(1000)
+              - column:
+                  name: provider_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_estimation_provider
+                    references: providers(id)
+
+  - changeSet:
+      id: 0004-create-purchase-requests
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: purchase_requests
+      changes:
+        - createTable:
+            tableName: purchase_requests
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: product_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: product_type
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: float
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: image
+                  type: varchar(500)
+              - column:
+                  name: comments
+                  type: varchar(1000)
+              - column:
+                  name: division_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_purchase_request_division
+                    references: divisions(id)
+
+  - changeSet:
+      id: 0005-create-purchase-plans
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: purchase_plans
+      changes:
+        - createTable:
+            tableName: purchase_plans
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: plan_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: float
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comments
+                  type: varchar(1000)
+              - column:
+                  name: provider_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_purchase_plan_provider
+                    references: providers(id)
+
+  - changeSet:
+      id: 0006-create-orders
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: orders
+      changes:
+        - createTable:
+            tableName: orders
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: order_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: products_quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: all_price
+                  type: float
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: purchase_plan_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_order_purchase_plan
+                    references: purchase_plans(id)
+                    unique: true   # one-to-one
+
+  - changeSet:
+      id: 0007-create-deliveries
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: deliveries
+      changes:
+        - createTable:
+            tableName: deliveries
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: delivery_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: products_quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: all_price
+                  type: float
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: delivery_time
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_delivery_order
+                    references: orders(id)
+
+  - changeSet:
+      id: 0008-create-tenders
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: tenders
+      changes:
+        - createTable:
+            tableName: tenders
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tender_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: final_estimation
+                  type: double precision
+
+  - changeSet:
+      id: 0009-create-tender-provider
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: tender_provider
+      changes:
+        - createTable:
+            tableName: tender_provider
+            columns:
+              - column:
+                  name: tender_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    foreignKeyName: fk_tender_provider_tender
+                    references: tenders(id)
+              - column:
+                  name: provider_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    foreignKeyName: fk_tender_provider_provider
+                    references: providers(id)
+              - column:
+                  name: date
+                  type: date
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 0010-create-purchase-request-plan
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: purchase_request_purchase_plan
+      changes:
+        - createTable:
+            tableName: purchase_request_purchase_plan
+            columns:
+              - column:
+                  name: purchase_request_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    foreignKeyName: fk_prpp_request
+                    references: purchase_requests(id)
+              - column:
+                  name: purchase_plan_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    foreignKeyName: fk_prpp_plan
+                    references: purchase_plans(id)
+              - column:
+                  name: quantity
+                  type: int
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 0011-create-users
+      author: procurement-team
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: users
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: username
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: email
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_enabled
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
