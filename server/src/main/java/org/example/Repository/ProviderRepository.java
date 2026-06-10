@@ -1,7 +1,7 @@
 package org.example.Repository;
 
 import org.example.Entities.ProviderEntity;
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,7 +20,7 @@ public interface ProviderRepository extends JpaRepository<ProviderEntity, UUID> 
     Page<ProviderEntity> searchByName(@Param("name") String name, Pageable pageable);
 
     // Фильтрация поставщиков по типу продукта
-    Page<ProviderEntity> findByProductType(Product_Type productType, Pageable pageable);
+    Page<ProviderEntity> findByProductType(ProductType productType, Pageable pageable);
 
     // Фильтрация по диапазону средней оценки
     @Query("SELECT p FROM ProviderEntity p WHERE p.averageEstimation BETWEEN :min AND :max")

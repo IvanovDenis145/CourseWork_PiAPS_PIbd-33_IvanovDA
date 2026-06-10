@@ -6,8 +6,11 @@ import org.example.Service.DeliveryRs;
 import org.example.Service.DeliveryService;
 import org.example.Entities.Types.DeliveryStatus;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,5 +63,23 @@ public class DeliveryController {
     @GetMapping("/status/{status}")
     public List<DeliveryRs> getByStatus(@PathVariable DeliveryStatus status) {
         return deliveryService.getByStatus(status);
+    }
+
+    @GetMapping("/filter/date-range")
+    public List<DeliveryRs> filterByDateRange(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
+        return deliveryService.getByDateRange(start, end);
+    }
+
+    @GetMapping("/filter/order-name")
+    public List<DeliveryRs> filterByOrderName(@RequestParam String orderName) {
+        return deliveryService.getByOrderName(orderName);
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
+    public DeliveryRs changeStatus(@PathVariable UUID id, @RequestParam DeliveryStatus status) {
+        return deliveryService.changeStatus(id, status);
     }
 }

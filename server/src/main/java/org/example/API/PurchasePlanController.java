@@ -1,15 +1,14 @@
 package org.example.API;
 
 import org.example.Config.Constants;
-import org.example.Service.PurchasePlanRq;
-import org.example.Service.PurchasePlanRs;
-import org.example.Service.PurchasePlanService;
+import org.example.Service.*;
 import org.example.Pagination.PageHelper;
 import org.example.Pagination.PageRs;
 import org.example.Entities.Types.Status;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -40,12 +39,12 @@ public class PurchasePlanController {
     }
 
     @PostMapping
-    public PurchasePlanRs create(@RequestBody @Valid PurchasePlanRq dto) {
+    public PurchasePlanRs create(@RequestBody @Valid PurchasePlanUpsertRq dto) {
         return planService.create(dto);
     }
 
     @PutMapping("/{id}")
-    public PurchasePlanRs update(@PathVariable UUID id, @RequestBody @Valid PurchasePlanRq dto) {
+    public PurchasePlanRs update(@PathVariable UUID id, @RequestBody @Valid PurchasePlanUpsertRq dto) {
         return planService.update(id, dto);
     }
 
@@ -82,5 +81,11 @@ public class PurchasePlanController {
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "20") @Min(1) int size) {
         return planService.filterByDateRange(start, end, PageHelper.toPageable(page, size));
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DIRECTOR')")
+    public PurchasePlanRs changeStatus(@PathVariable UUID id, @RequestBody @Valid ChangeStatusRq rq) {
+        return planService.changeStatus(id, rq);
     }
 }

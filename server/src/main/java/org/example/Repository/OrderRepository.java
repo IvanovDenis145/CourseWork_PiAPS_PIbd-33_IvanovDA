@@ -3,6 +3,7 @@ package org.example.Repository;
 import org.example.Entities.OrderEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -15,15 +16,15 @@ import java.util.UUID;
 @Repository
 public interface OrderRepository extends JpaRepository<OrderEntity, UUID>{
 
-    // Поиск заказов по имени (частичное совпадение)
+    @EntityGraph(attributePaths = "purchasePlan")
+    Page<OrderEntity> findAll(Pageable pageable);
+
+    @EntityGraph(attributePaths = "purchasePlan")
     @Query("SELECT o FROM OrderEntity o WHERE LOWER(o.orderName) LIKE LOWER(CONCAT('%', :name, '%'))")
     Page<OrderEntity> searchByName(@Param("name") String name, Pageable pageable);
 
-    // Заказы за период (п.6, п.8)
+    @EntityGraph(attributePaths = "purchasePlan")
     Page<OrderEntity> findByDateBetween(LocalDate start, LocalDate end, Pageable pageable);
-
-    // Заказы, связанные с конкретным планом закупок
-    OrderEntity findByPurchasePlanId(UUID planId);
 
     // Заказы, для которых ещё не завершены все поставки (контроль сроков и объёмов – п.7)
     @Query("SELECT o FROM OrderEntity o JOIN o.deliveries d WHERE d.status IN ('Pending', 'OnTheWay', 'Delayed')")
@@ -37,4 +38,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, UUID>{
     // Общая стоимость заказов за период (для отчёта)
     @Query("SELECT SUM(o.allPrice) FROM OrderEntity o WHERE o.date BETWEEN :start AND :end")
     Double sumAllPriceBetweenDates(@Param("start") LocalDate start, @Param("end") LocalDate end);
+
+    @Query("SELECT o FROM OrderEntity o JOIN FETCH o.purchasePlan")
+    Page<OrderEntity> findAllWithPlan(Pageable pageable);
 }

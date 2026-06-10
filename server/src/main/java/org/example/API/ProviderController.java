@@ -6,7 +6,7 @@ import org.example.Service.ProviderService;
 import org.example.Pagination.PageHelper;
 import org.example.Pagination.PageRs;
 import org.example.Config.*;
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.web.bind.annotation.*;
@@ -60,7 +60,7 @@ public class ProviderController {
 
     @GetMapping("/filter/type")
     public PageRs<ProviderRs> filterByType(
-            @RequestParam Product_Type type,
+            @RequestParam ProductType type,
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "20") @Min(1) int size) {
         return providerService.filterByType(type, PageHelper.toPageable(page, size));

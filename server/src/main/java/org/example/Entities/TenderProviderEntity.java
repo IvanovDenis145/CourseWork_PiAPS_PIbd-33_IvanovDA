@@ -16,22 +16,22 @@ public class TenderProviderEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("tenderId")
     @JoinColumn(name = "tender_id", nullable = false)
-    private TenderEntity Tender;
+    private TenderEntity tender;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("providerId")
     @JoinColumn(name = "provider_id", nullable = false)
-    private ProviderEntity Provider;
+    private ProviderEntity provider;
 
     @Column(name = "date", nullable = false)
-    private LocalDate Date;
+    private LocalDate date;
 
     public TenderProviderEntity() {}
 
     public TenderProviderEntity(TenderEntity tender, ProviderEntity provider, LocalDate date) {
-        Tender = tender;
-        Provider = provider;
-        Date = date;
+        this.tender = tender;
+        this.provider = provider;
+        this.date = date;
         this.id = new TenderProviderId(tender.getId(), provider.getId());
     }
 
@@ -44,11 +44,11 @@ public class TenderProviderEntity {
     }
 
     public TenderEntity getTender() {
-        return Tender;
+        return tender;
     }
 
     public void setTender(TenderEntity tender) {
-        Tender = tender;
+        this.tender = tender;
         if (this.id == null) {
             this.id = new TenderProviderId();
         }
@@ -56,11 +56,11 @@ public class TenderProviderEntity {
     }
 
     public ProviderEntity getProvider() {
-        return Provider;
+        return provider;
     }
 
     public void setProvider(ProviderEntity provider) {
-        Provider = provider;
+        this.provider = provider;
         if (this.id == null) {
             this.id = new TenderProviderId();
         }
@@ -68,10 +68,10 @@ public class TenderProviderEntity {
     }
 
     public LocalDate getDate() {
-        return Date;
+        return date;
     }
 
     public void setDate(LocalDate date) {
-        Date = date;
+        this.date = date;
     }
 }

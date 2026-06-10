@@ -6,6 +6,8 @@ import org.example.Service.EstimationRq;
 import org.example.Service.EstimationRs;
 import org.example.Error.NotFoundException;
 import org.example.Repository.EstimationRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +18,7 @@ import java.util.stream.Collectors;
 @Service
 public class EstimationService {
 
+    private static final Logger log = LoggerFactory.getLogger(EstimationService.class);
     private final EstimationRepository estimationRepository;
     private final ProviderService providerService;
 
@@ -39,18 +42,23 @@ public class EstimationService {
 
     @Transactional
     public EstimationRs create(EstimationRq rq) {
+        log.info("Создание оценки для поставщика ID: {} (оценка: {})", rq.providerId(), rq.value());
         ProviderEntity provider = providerService.getEntity(rq.providerId());
         EstimationEntity entity = new EstimationEntity(rq.value(), provider, rq.comment());
         EstimationEntity saved = estimationRepository.save(entity);
         providerService.updateAverageEstimation(provider.getId());
+        log.info("Оценка создана с ID: {}, новая средняя оценка поставщика обновлена", saved.getId());
         return EstimationRs.from(saved);
     }
 
     @Transactional
     public void delete(UUID id) {
+
         EstimationEntity entity = getEntity(id);
         UUID providerId = entity.getProvider().getId();
+        log.warn("Удаление оценки ID: {} для поставщика ID: {}", id, providerId);
         estimationRepository.delete(entity);
         providerService.updateAverageEstimation(providerId);
+        log.info("Оценка удалена, средняя оценка поставщика пересчитана");
     }
 }

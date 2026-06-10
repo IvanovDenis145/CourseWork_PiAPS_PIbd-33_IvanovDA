@@ -30,4 +30,10 @@ public interface DeliveryRepository extends JpaRepository<DeliveryEntity, UUID> 
     // Объём поставок (количество продуктов) за период для отчёта
     @Query("SELECT SUM(d.productsQuantity) FROM DeliveryEntity d WHERE d.date BETWEEN :start AND :end")
     Integer sumProductsQuantityBetweenDates(@Param("start") LocalDate start, @Param("end") LocalDate end);
+
+    @Query("SELECT d FROM DeliveryEntity d JOIN FETCH d.order WHERE d.date BETWEEN :start AND :end")
+    List<DeliveryEntity> findByDateBetween(@Param("start") LocalDate start, @Param("end") LocalDate end);
+
+    @Query("SELECT d FROM DeliveryEntity d JOIN FETCH d.order WHERE LOWER(d.order.orderName) LIKE LOWER(CONCAT('%', :orderName, '%'))")
+    List<DeliveryEntity> findByOrderNameContainingIgnoreCase(@Param("orderName") String orderName);
 }

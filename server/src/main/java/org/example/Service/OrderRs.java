@@ -10,7 +10,8 @@ public record OrderRs(
         int productsQuantity,
         Float allPrice,
         LocalDate date,
-        UUID purchasePlanId
+        UUID purchasePlanId,
+        String purchasePlanName
 ) {
     public static OrderRs from(OrderEntity entity) {
         return new OrderRs(
@@ -19,7 +20,8 @@ public record OrderRs(
                 entity.getProductsQuantity(),
                 entity.getAllPrice(),
                 entity.getDate(),
-                entity.getPurchasePlan().getId()
+                entity.getPurchasePlan().getId(),
+                entity.getPurchasePlan().getPlanName()
         );
     }
 }

@@ -1,6 +1,6 @@
 package org.example.Entities;
 
-import org.example.Entities.Types.Division_Type;
+import org.example.Entities.Types.DivisionType;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,37 +10,37 @@ import java.util.List;
 public class DivisionEntity extends BaseEntity {
 
     @Column(name = "name", nullable = false, unique = true)
-    private String Name;
+    private String name;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "division_type", nullable = false)
-    private Division_Type Division_type;
+    private DivisionType divisionType;
 
     @OneToMany(mappedBy = "division", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<PurchaseRequestEntity> purchaseRequests = new ArrayList<>();
 
     public DivisionEntity() {super();}
 
-    public DivisionEntity(String name, Division_Type type) {
+    public DivisionEntity(String name, DivisionType type) {
         this();
-        Name = name;
-        Division_type = type;
+        this.name = name;
+        divisionType = type;
     }
 
     public String getName() {
-        return Name;
+        return name;
     }
 
     public void setName(String name) {
-        Name = name;
+        this.name = name;
     }
 
-    public Division_Type getDivision_type() {
-        return Division_type;
+    public DivisionType getDivision_type() {
+        return divisionType;
     }
 
-    public void setDivision_type(Division_Type type) {
-        Division_type = type;
+    public void setDivision_type(DivisionType type) {
+        divisionType = type;
     }
 
     public List<PurchaseRequestEntity> getPurchaseRequests() { return purchaseRequests; }

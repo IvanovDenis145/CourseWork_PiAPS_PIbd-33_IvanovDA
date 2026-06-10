@@ -4,7 +4,7 @@ import org.example.Config.Constants;
 import org.example.Service.DivisionRq;
 import org.example.Service.DivisionRs;
 import org.example.Service.DivisionService;
-import org.example.Entities.Types.Division_Type;
+import org.example.Entities.Types.DivisionType;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,7 +48,7 @@ public class DivisionController {
     }
 
     @GetMapping("/type/{type}")
-    public List<DivisionRs> getByType(@PathVariable Division_Type type) {
+    public List<DivisionRs> getByType(@PathVariable DivisionType type) {
         return divisionService.getByType(type);
     }
 }

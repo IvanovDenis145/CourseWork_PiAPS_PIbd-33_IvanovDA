@@ -38,4 +38,12 @@ public interface PurchasePlanRepository extends JpaRepository<PurchasePlanEntity
             "WHERE pp.date BETWEEN :start AND :end GROUP BY pp.provider.id")
     List<Object[]> getPurchasePlanSummaryByProvider(@Param("start") LocalDate start,
                                                     @Param("end") LocalDate end);
+
+    @Query("SELECT p.id, p.providerName, COUNT(pp), SUM(pp.price) " +
+            "FROM PurchasePlanEntity pp " +
+            "JOIN pp.provider p " +
+            "WHERE pp.date BETWEEN :start AND :end " +
+            "GROUP BY p.id, p.providerName")
+    List<Object[]> getPurchasePlanSummaryWithProviderName(@Param("start") LocalDate start,
+                                                          @Param("end") LocalDate end);
 }

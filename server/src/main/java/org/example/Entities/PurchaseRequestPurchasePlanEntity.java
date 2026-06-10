@@ -12,22 +12,22 @@ public class PurchaseRequestPurchasePlanEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("purchaseRequestId")
     @JoinColumn(name = "purchase_request_id", nullable = false)
-    private PurchaseRequestEntity PurchaseRequest;
+    private PurchaseRequestEntity purchaseRequest;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("purchasePlanId")
     @JoinColumn(name = "purchase_plan_id", nullable = false)
-    private PurchasePlanEntity PurchasePlan;
+    private PurchasePlanEntity purchasePlan;
 
     @Column(name = "quantity", nullable = false)
-    private int Quantity;
+    private int quantity;
 
     public PurchaseRequestPurchasePlanEntity() {}
 
     public PurchaseRequestPurchasePlanEntity(PurchaseRequestEntity purchaseRequest, PurchasePlanEntity purchasePlan, int quantity) {
-        PurchaseRequest = purchaseRequest;
-        PurchasePlan = purchasePlan;
-        Quantity = quantity;
+        this.purchaseRequest = purchaseRequest;
+        this.purchasePlan = purchasePlan;
+        this.quantity = quantity;
         this.id = new PurchaseRequestPurchasePlanId(purchaseRequest.getId(), purchasePlan.getId());
     }
 
@@ -40,11 +40,11 @@ public class PurchaseRequestPurchasePlanEntity {
     }
 
     public PurchasePlanEntity getPurchasePlan() {
-        return PurchasePlan;
+        return purchasePlan;
     }
 
     public void setPurchaseRequest(PurchaseRequestEntity purchaseRequest) {
-        PurchaseRequest = purchaseRequest;
+        this.purchaseRequest = purchaseRequest;
         if (this.id == null) {
             this.id = new PurchaseRequestPurchasePlanId();
         }
@@ -52,11 +52,11 @@ public class PurchaseRequestPurchasePlanEntity {
     }
 
     public PurchaseRequestEntity getPurchaseRequest() {
-        return PurchaseRequest;
+        return purchaseRequest;
     }
 
     public void setPurchasePlan(PurchasePlanEntity purchasePlan) {
-        PurchasePlan = purchasePlan;
+        this.purchasePlan = purchasePlan;
         if (this.id == null) {
             this.id = new PurchaseRequestPurchasePlanId();
         }
@@ -64,10 +64,10 @@ public class PurchaseRequestPurchasePlanEntity {
     }
 
     public int getQuantity() {
-        return Quantity;
+        return quantity;
     }
 
     public void setQuantity(int quantity) {
-        Quantity = quantity;
+        this.quantity = quantity;
     }
 }

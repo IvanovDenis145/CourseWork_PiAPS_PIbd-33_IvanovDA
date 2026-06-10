@@ -1,6 +1,6 @@
 package org.example.Entities;
 
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,74 +10,74 @@ import java.util.List;
 public class ProviderEntity extends BaseEntity {
 
     @Column(name = "provider_name", nullable = false, unique = true)
-    private String ProviderName;
+    private String providerName;
 
     @Column(name = "avatar")
-    private String Avatar;
+    private String avatar;
 
     @Column(name = "average_estimation")
-    private Double AverageEstimation;
+    private Double averageEstimation;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "product_type", nullable = false)
-    private Product_Type ProductType;
+    private ProductType productType;
 
     @OneToMany(mappedBy = "provider", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<EstimationEntity> Estimations = new ArrayList<>();
+    private List<EstimationEntity> estimations = new ArrayList<>();
 
     @OneToMany(mappedBy = "provider", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<PurchasePlanEntity> PurchasePlans = new ArrayList<>();
+    private List<PurchasePlanEntity> purchasePlans = new ArrayList<>();
 
     public ProviderEntity() {
         super();
     }
 
-    public ProviderEntity(String name, String avatar, Double averageEstimation, Product_Type type) {
+    public ProviderEntity(String name, String avatar, Double averageEstimation, ProductType type) {
         this();
-        ProviderName = name;
-        Avatar = avatar;
-        AverageEstimation = averageEstimation;
-        ProductType = type;
+        this.providerName = name;
+        this.avatar = avatar;
+        this.averageEstimation = averageEstimation;
+        this.productType = type;
     }
 
     public String getProviderName() {
-        return ProviderName;
+        return providerName;
     }
 
     public void setProviderName(String name) {
-        ProviderName = name;
+        providerName = name;
     }
 
     public String getAvatar() {
-        return Avatar;
+        return avatar;
     }
 
     public void setAvatar(String avatar) {
-        Avatar = avatar;
+        this.avatar = avatar;
     }
 
     public Double getAverageEstimation() {
-        return AverageEstimation;
+        return averageEstimation;
     }
 
     public void setAverageEstimation(Double averageEstimation) {
-        AverageEstimation = averageEstimation;
+        this.averageEstimation = averageEstimation;
     }
 
-    public Product_Type getProductType() {
-        return ProductType;
+    public ProductType getProductType() {
+        return productType;
     }
 
-    public void setProductType(Product_Type tipe) {
-        ProductType = tipe;
+    public void setProductType(ProductType type) {
+        productType = type;
     }
 
-    public List<EstimationEntity> getEstimations() { return Estimations; }
+    public List<EstimationEntity> getEstimations() { return estimations; }
 
-    public void setEstimations(List<EstimationEntity> estimations) { Estimations = estimations; }
+    public void setEstimations(List<EstimationEntity> estimations) { this.estimations = estimations; }
 
-    public List<PurchasePlanEntity> getPurchasePlans() { return PurchasePlans; }
+    public List<PurchasePlanEntity> getPurchasePlans() { return purchasePlans; }
 
-    public void setPurchasePlans(List<PurchasePlanEntity> purchasePlans) { PurchasePlans = purchasePlans; }
+    public void setPurchasePlans(List<PurchasePlanEntity> purchasePlans) { this.purchasePlans = purchasePlans; }
 }
 

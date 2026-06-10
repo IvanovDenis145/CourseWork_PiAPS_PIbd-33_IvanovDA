@@ -1,15 +1,17 @@
 package org.example.API;
 
 import org.example.Config.Constants;
+import org.example.Service.ChangeStatusRq;
 import org.example.Service.PurchaseRequestRq;
 import org.example.Service.PurchaseRequestRs;
 import org.example.Service.PurchaseRequestService;
 import org.example.Pagination.PageHelper;
 import org.example.Pagination.PageRs;
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import org.example.Entities.Types.Status;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -71,7 +73,7 @@ public class PurchaseRequestController {
 
     @GetMapping("/filter/type-status")
     public PageRs<PurchaseRequestRs> filterByTypeAndStatus(
-            @RequestParam Product_Type type,
+            @RequestParam ProductType type,
             @RequestParam Status status,
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "20") @Min(1) int size) {
@@ -81,5 +83,11 @@ public class PurchaseRequestController {
     @GetMapping("/agreed")
     public List<PurchaseRequestRs> getAgreedRequests() {
         return requestService.getAgreedRequests();
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DIRECTOR')")
+    public PurchaseRequestRs changeStatus(@PathVariable UUID id, @RequestBody @Valid ChangeStatusRq rq) {
+        return requestService.changeStatus(id, rq);
     }
 }

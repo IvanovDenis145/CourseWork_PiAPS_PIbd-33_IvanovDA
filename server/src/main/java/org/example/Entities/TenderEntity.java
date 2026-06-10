@@ -9,39 +9,39 @@ import java.util.List;
 public class TenderEntity extends BaseEntity{
 
     @Column(name = "tender_name", nullable = false)
-    private String TenderName;
+    private String tenderName;
 
     @Column(name = "final_estimation")
-    private Double FinalEstimation;
+    private Double finalEstimation;
 
     public TenderEntity() {super();}
 
     @OneToMany(mappedBy = "tender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<TenderProviderEntity> ProviderLinks = new ArrayList<>();
+    private List<TenderProviderEntity> providerLinks = new ArrayList<>();
 
     public TenderEntity(String tenderName, Double finalEstimation) {
         this();
-        TenderName = tenderName;
-        FinalEstimation = finalEstimation;
+        this.tenderName = tenderName;
+        this.finalEstimation = finalEstimation;
     }
 
     public String getTenderName() {
-        return TenderName;
+        return tenderName;
     }
 
     public void setTenderName(String name) {
-        TenderName = name;
+        this.tenderName = name;
     }
 
     public Double getFinalEstimation() {
-        return FinalEstimation;
+        return finalEstimation;
     }
 
     public void setFinalEstimation(Double finalEstimation) {
-        FinalEstimation = finalEstimation;
+        this.finalEstimation = finalEstimation;
     }
 
-    public List<TenderProviderEntity> getProviderLinks() { return ProviderLinks; }
+    public List<TenderProviderEntity> getProviderLinks() { return providerLinks; }
 
-    public void setProviderLinks(List<TenderProviderEntity> providerLinks) { ProviderLinks = providerLinks; }
+    public void setProviderLinks(List<TenderProviderEntity> providerLinks) { this.providerLinks = providerLinks; }
 }

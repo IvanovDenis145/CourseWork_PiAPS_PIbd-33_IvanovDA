@@ -26,7 +26,7 @@ public class UserEntity extends BaseEntity implements UserDetails{
     @Column(nullable = false)
     private Role role;
 
-    @Column(nullable = false)
+    @Column(name = "is_enabled", nullable = false)
     private boolean enabled = true;
 
     public UserEntity() {

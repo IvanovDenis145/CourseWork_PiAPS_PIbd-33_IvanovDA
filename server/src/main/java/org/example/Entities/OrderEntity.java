@@ -10,77 +10,77 @@ import java.util.List;
 public class OrderEntity extends BaseEntity{
 
     @Column(name = "order_name", nullable = false)
-    private String OrderName;
+    private String orderName;
 
     @Column(name = "products_quantity", nullable = false)
-    private int ProductsQuantity;
+    private int productsQuantity;
 
     @Column(name = "all_price", nullable = false)
-    private Float AllPrice;
+    private Float allPrice;
 
     @Column(name = "date", nullable = false)
-    private LocalDate Date;
+    private LocalDate date;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "purchase_plan_id", nullable = false)
-    private PurchasePlanEntity PurchasePlan;
+    private PurchasePlanEntity purchasePlan;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<DeliveryEntity> Deliveries = new ArrayList<>();
+    private List<DeliveryEntity> deliveries = new ArrayList<>();
 
     public OrderEntity() {super();}
 
 
     public OrderEntity(String orderName, int productsQuantity, LocalDate date, Float allPrice, PurchasePlanEntity purchasePlan) {
-        OrderName = orderName;
-        ProductsQuantity = productsQuantity;
-        Date = date;
-        AllPrice = allPrice;
-        PurchasePlan = purchasePlan;
+        this.orderName = orderName;
+        this.productsQuantity = productsQuantity;
+        this.date = date;
+        this.allPrice = allPrice;
+        this.purchasePlan = purchasePlan;
     }
 
 
     public String getOrderName() {
-        return OrderName;
+        return orderName;
     }
 
     public void setOrderName(String orderName) {
-        OrderName = orderName;
+        this.orderName = orderName;
     }
 
     public int getProductsQuantity() {
-        return ProductsQuantity;
+        return productsQuantity;
     }
 
     public void setProductsQuantity(int productsQuantity) {
-        ProductsQuantity = productsQuantity;
+        this.productsQuantity = productsQuantity;
     }
 
     public Float getAllPrice() {
-        return AllPrice;
+        return allPrice;
     }
 
     public void setAllPrice(Float allPrice) {
-        AllPrice = allPrice;
+        this.allPrice = allPrice;
     }
 
     public LocalDate getDate() {
-        return Date;
+        return date;
     }
 
     public void setDate(LocalDate date) {
-        Date = date;
+        this.date = date;
     }
 
     public PurchasePlanEntity getPurchasePlan() {
-        return PurchasePlan;
+        return purchasePlan;
     }
 
     public void setPurchasePlan(PurchasePlanEntity purchasePlan) {
-        PurchasePlan = purchasePlan;
+        this.purchasePlan = purchasePlan;
     }
 
-    public List<DeliveryEntity> getDeliveries() { return Deliveries; }
+    public List<DeliveryEntity> getDeliveries() { return deliveries; }
 
-    public void setDeliveries(List<DeliveryEntity> deliveries) { Deliveries = deliveries; }
+    public void setDeliveries(List<DeliveryEntity> deliveries) { this.deliveries = deliveries; }
 }

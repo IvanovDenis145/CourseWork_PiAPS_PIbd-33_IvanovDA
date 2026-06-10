@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -28,4 +29,10 @@ public interface TenderRepository extends JpaRepository<TenderEntity, UUID> {
     // Тендеры, в которых участвует конкретный поставщик
     @Query("SELECT t FROM TenderEntity t JOIN t.providerLinks pl WHERE pl.provider.id = :providerId")
     List<TenderEntity> findByProviderId(@Param("providerId") UUID providerId);
+
+    @Query("SELECT DISTINCT t FROM TenderEntity t " +
+            "LEFT JOIN FETCH t.providerLinks pl " +
+            "LEFT JOIN FETCH pl.provider " +
+            "WHERE t.id = :id")
+    Optional<TenderEntity> findByIdWithProviders(@Param("id") UUID id);
 }

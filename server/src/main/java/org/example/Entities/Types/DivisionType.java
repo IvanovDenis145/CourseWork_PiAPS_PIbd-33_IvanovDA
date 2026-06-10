@@ -1,6 +1,6 @@
 package org.example.Entities.Types;
 
-public enum Division_Type {
+public enum DivisionType {
     Production,
     NonProduction
 }

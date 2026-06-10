@@ -1,6 +1,6 @@
 package org.example.Entities.Types;
 
-public enum Product_Type {
+public enum ProductType {
 
     OfficeSupplies,
     HouseholdAppliancesAndElectronics,

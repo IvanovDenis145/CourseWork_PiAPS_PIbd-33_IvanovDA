@@ -1,7 +1,7 @@
 package org.example.Service;
 
 import org.example.Entities.ProviderEntity;
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import java.util.UUID;
 
 public record ProviderRs(
@@ -9,7 +9,7 @@ public record ProviderRs(
         String providerName,
         String avatar,
         Double averageEstimation,
-        Product_Type productType
+        ProductType productType
 ) {
     public static ProviderRs from(ProviderEntity entity) {
         return new ProviderRs(

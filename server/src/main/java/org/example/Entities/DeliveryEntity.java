@@ -10,95 +10,95 @@ import java.time.LocalDate;
 public class DeliveryEntity extends BaseEntity{
 
     @Column(name = "delivery_name", nullable = false)
-    private String DeliveryName;
+    private String deliveryName;
 
     @Column(name = "products_quantity", nullable = false)
-    private int ProductsQuantity;
+    private int productsQuantity;
 
     @Column(name = "all_price", nullable = false)
-    private Float AllPrice;
+    private Float allPrice;
 
     @Column(name = "date", nullable = false)
-    private LocalDate Date;
+    private LocalDate date;
 
     @Column(name = "delivery_time", nullable = false)
-    private LocalDate DeliveryTime;
+    private LocalDate deliveryTime;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
-    private DeliveryStatus Status;
+    private DeliveryStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", nullable = false)
-    private OrderEntity Order;
+    private OrderEntity order;
 
     public DeliveryEntity() {super();}
 
 
     public DeliveryEntity(String deliveryName, int productsQuantity, Float allPrice, LocalDate date, LocalDate deliveryTime, DeliveryStatus status, OrderEntity order) {
-        DeliveryName = deliveryName;
-        ProductsQuantity = productsQuantity;
-        AllPrice = allPrice;
-        Date = date;
-        DeliveryTime = deliveryTime;
-        Status = status;
-        Order = order;
+        this.deliveryName = deliveryName;
+        this.productsQuantity = productsQuantity;
+        this.allPrice = allPrice;
+        this.date = date;
+        this.deliveryTime = deliveryTime;
+        this.status = status;
+        this.order = order;
     }
 
 
     public String getDeliveryName() {
-        return DeliveryName;
+        return deliveryName;
     }
 
     public void setDeliveryName(String deliveryName) {
-        DeliveryName = deliveryName;
+        this.deliveryName = deliveryName;
     }
 
     public int getProductsQuantity() {
-        return ProductsQuantity;
+        return productsQuantity;
     }
 
     public void setProductsQuantity(int productsQuantity) {
-        ProductsQuantity = productsQuantity;
+        this.productsQuantity = productsQuantity;
     }
 
     public Float getAllPrice() {
-        return AllPrice;
+        return allPrice;
     }
 
     public void setAllPrice(Float allPrice) {
-        AllPrice = allPrice;
+        this.allPrice = allPrice;
     }
 
     public LocalDate getDate() {
-        return Date;
+        return date;
     }
 
     public void setDate(LocalDate date) {
-        Date = date;
+        this.date = date;
     }
 
     public LocalDate getDeliveryTime() {
-        return DeliveryTime;
+        return deliveryTime;
     }
 
     public void setDeliveryTime(LocalDate deliveryTime) {
-        DeliveryTime = deliveryTime;
+        this.deliveryTime = deliveryTime;
     }
 
     public DeliveryStatus getStatus() {
-        return Status;
+        return status;
     }
 
     public void setStatus(DeliveryStatus status) {
-        Status = status;
+        this.status = status;
     }
 
     public OrderEntity getOrder() {
-        return Order;
+        return order;
     }
 
     public void setOrder(OrderEntity order) {
-        Order = order;
+        this.order = order;
     }
 }

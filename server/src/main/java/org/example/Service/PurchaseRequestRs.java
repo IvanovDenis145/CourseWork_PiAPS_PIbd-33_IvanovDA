@@ -1,14 +1,14 @@
 package org.example.Service;
 
 import org.example.Entities.PurchaseRequestEntity;
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import org.example.Entities.Types.Status;
 import java.util.UUID;
 
 public record PurchaseRequestRs(
         UUID id,
         String productName,
-        Product_Type productType,
+        ProductType productType,
         Float price,
         Status status,
         String image,

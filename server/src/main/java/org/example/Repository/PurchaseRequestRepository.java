@@ -1,7 +1,7 @@
 package org.example.Repository;
 
 import org.example.Entities.PurchaseRequestEntity;
-import org.example.Entities.Types.Product_Type;
+import org.example.Entities.Types.ProductType;
 import org.example.Entities.Types.Status;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,7 +24,7 @@ public interface PurchaseRequestRepository extends JpaRepository<PurchaseRequest
     Page<PurchaseRequestEntity> searchByProductName(@Param("productName") String productName, Pageable pageable);
 
     // Фильтрация по типу продукта и статусу
-    Page<PurchaseRequestEntity> findByProductTypeAndStatus(Product_Type productType, Status status, Pageable pageable);
+    Page<PurchaseRequestEntity> findByProductTypeAndStatus(ProductType productType, Status status, Pageable pageable);
 
     // Заявки с определённым статусом
     Page<PurchaseRequestEntity> findByStatus(Status status, Pageable pageable);
@@ -34,6 +34,6 @@ public interface PurchaseRequestRepository extends JpaRepository<PurchaseRequest
     List<PurchaseRequestEntity> findAllAgreedRequests();
 
     // Заявки подразделений определённого типа (производственные/непроизводственные)
-    @Query("SELECT pr FROM PurchaseRequestEntity pr JOIN pr.division d WHERE d.division_type = :divisionType")
+    @Query("SELECT pr FROM PurchaseRequestEntity pr JOIN pr.division d WHERE d.divisionType = :divisionType")
     Page<PurchaseRequestEntity> findByDivisionType(@Param("divisionType") String divisionType, Pageable pageable);
 }

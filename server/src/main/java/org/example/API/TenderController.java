@@ -38,6 +38,13 @@ public class TenderController {
         return tenderService.get(id);
     }
 
+    // Эндпоинт для детальной страницы (можно использовать тот же get)
+    // Если нужен отдельный, можно оставить
+    @GetMapping("/{id}/details")
+    public TenderRs getTenderDetails(@PathVariable UUID id) {
+        return tenderService.get(id);
+    }
+
     @PostMapping
     public TenderRs create(@RequestBody @Valid TenderRq dto) {
         return tenderService.create(dto);

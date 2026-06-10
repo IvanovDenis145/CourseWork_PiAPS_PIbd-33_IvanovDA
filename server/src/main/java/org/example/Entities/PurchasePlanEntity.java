@@ -11,99 +11,99 @@ import java.util.List;
 public class PurchasePlanEntity extends BaseEntity{
 
     @Column(name = "plan_name", nullable = false)
-    private String PlanName;
+    private String planName;
 
     @Column(name = "date", nullable = false)
-    private LocalDate Date;
+    private LocalDate date;
 
 
     @Column(name = "price", nullable = false)
-    private Float Price;
+    private Float price;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
-    private Status Status;
+    private Status status;
 
     @Column(name = "comments", length = 1000)
-    private String Comments;
+    private String comments;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id", nullable = false)
-    private ProviderEntity Provider;
+    private ProviderEntity provider;
 
-    @OneToMany(mappedBy = "purchasePlan", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<PurchaseRequestPurchasePlanEntity> RequestLinks = new ArrayList<>();
+    @OneToMany(mappedBy = "purchasePlan", cascade = CascadeType.REMOVE, fetch = FetchType.LAZY)
+    private List<PurchaseRequestPurchasePlanEntity> requestLinks = new ArrayList<>();
 
     @OneToOne(mappedBy = "purchasePlan", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private OrderEntity Order;
+    private OrderEntity order;
 
     public PurchasePlanEntity() {super();}
 
     public PurchasePlanEntity(String planName, LocalDate date, Status status,
                               Float price, String comments, ProviderEntity provider) {
         this();
-        PlanName = planName;
-        Date = date;
-        Price = price;
-        Status = status;
-        Comments = comments;
-        Provider = provider;
+        this.planName = planName;
+        this.date = date;
+        this.price = price;
+        this.status = status;
+        this.comments = comments;
+        this.provider = provider;
     }
 
 
     public String getPlanName() {
-        return PlanName;
+        return planName;
     }
 
     public void setPlanName(String planName) {
-        PlanName = planName;
+        this.planName = planName;
     }
 
     public LocalDate getDate() {
-        return Date;
+        return date;
     }
 
     public void setDate(LocalDate date) {
-        Date = date;
+        this.date = date;
     }
 
     public Float getPrice() {
-        return Price;
+        return price;
     }
 
     public void setPrice(Float price) {
-        Price = price;
+        this.price = price;
     }
 
     public Status getStatus() {
-        return Status;
+        return status;
     }
 
     public void setStatus(Status status) {
-        Status = status;
+        this.status = status;
     }
 
     public String getComments() {
-        return Comments;
+        return comments;
     }
 
     public void setComments(String comments) {
-        Comments = comments;
+        this.comments = comments;
     }
 
     public ProviderEntity getProvider() {
-        return Provider;
+        return provider;
     }
 
     public void setProvider(ProviderEntity provider) {
-        Provider = provider;
+        this.provider = provider;
     }
 
-    public List<PurchaseRequestPurchasePlanEntity> getRequestLinks() { return RequestLinks; }
+    public List<PurchaseRequestPurchasePlanEntity> getRequestLinks() { return requestLinks; }
 
-    public void setRequestLinks(List<PurchaseRequestPurchasePlanEntity> requestLinks) { RequestLinks = requestLinks; }
+    public void setRequestLinks(List<PurchaseRequestPurchasePlanEntity> requestLinks) { this.requestLinks = requestLinks; }
 
-    public OrderEntity getOrder() { return Order; }
+    public OrderEntity getOrder() { return order; }
 
-    public void setOrder(OrderEntity order) { Order = order; }
+    public void setOrder(OrderEntity order) { this.order = order; }
 }

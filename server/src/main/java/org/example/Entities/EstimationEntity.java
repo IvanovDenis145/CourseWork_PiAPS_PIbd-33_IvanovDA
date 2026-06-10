@@ -7,46 +7,46 @@ import jakarta.persistence.*;
 public class EstimationEntity extends BaseEntity{
 
     @Column(name = "value", nullable = false)
-    private int Value;
+    private int value;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "provider_id", nullable = false)
-    private ProviderEntity Provider;
+    private ProviderEntity provider;
 
     @Column(name = "comment")
-    private String Сomment;
+    private String comment;
 
     public EstimationEntity() {super();}
 
     public EstimationEntity(int value, ProviderEntity provider) {
         this();
-        Value = value;
-        Provider = provider;
+        this.value = value;
+        this.provider = provider;
     }
 
     public EstimationEntity(int value, ProviderEntity provider, String comment) {
         this();
-        Value = value;
-        Provider = provider;
-        Сomment = comment;
+        this.value = value;
+        this.provider = provider;
+        this.comment = comment;
     }
 
     public ProviderEntity getProvider() {
-        return Provider;
+        return provider;
     }
 
     public void setProvider(ProviderEntity provider) {
-        Provider = provider;
+        this.provider = provider;
     }
 
     public int getValue() {
-        return Value;
+        return value;
     }
 
     public void setValue(int value) {
-        Value = value;
+        this.value = value;
     }
 
-    public String getComment() { return Сomment; }
-    public void setComment(String comment) { Сomment = comment; }
+    public String getComment() { return comment; }
+    public void setComment(String comment) { this.comment = comment; }
 }

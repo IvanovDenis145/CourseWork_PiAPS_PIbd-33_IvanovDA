@@ -1,6 +1,7 @@
 package org.example.API;
 
 import org.example.Config.Constants;
+import org.example.Service.ProviderPurchaseSummaryDto;
 import org.example.Service.ReportService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class ReportController {
     }
 
     @GetMapping("/purchase-summary")
-    public Map<UUID, List<Object[]>> getPurchaseSummaryByProvider(
+    public List<ProviderPurchaseSummaryDto> getPurchaseSummaryByProvider(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
         return reportService.getPurchaseSummaryByProvider(start, end);

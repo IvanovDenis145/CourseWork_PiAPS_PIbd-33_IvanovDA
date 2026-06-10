@@ -2,6 +2,9 @@ package org.example.Error;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
+import org.example.Service.ProviderService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -14,6 +17,8 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class AdviceController {
+
+    private static final Logger log = LoggerFactory.getLogger(AdviceController.class);
     private HttpStatus getStatus(HttpServletRequest request) {
         final Integer code = (Integer) request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
         final HttpStatus status = (code != null) ? HttpStatus.resolve(code) : null;
@@ -67,7 +72,7 @@ public class AdviceController {
             Exception ex) {
 
         ex.printStackTrace();
-
+        log.error("Необработанное исключение: {}", ex.getMessage(), ex);
         final HttpStatus status = getStatus(request);
         String message = "Произошла внутренняя ошибка сервера. Пожалуйста, попробуйте позже.";
 

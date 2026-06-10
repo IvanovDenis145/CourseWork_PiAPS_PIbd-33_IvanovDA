@@ -41,10 +41,13 @@ public class SecurityConfiguration {
                         .requestMatchers(Constants.API_URL + "/auth/**").permitAll()
                         // отчёты доступны только ADMIN и DIRECTOR
                         .requestMatchers(Constants.API_URL + "/report/**").hasAnyRole("ADMIN", "DIRECTOR")
+                        .requestMatchers(Constants.API_URL + "/tender/**").hasAnyRole("ADMIN", "DIRECTOR", "MANAGER")
                         // все GET-запросы к API доступны всем (включая DIRECTOR)
                         .requestMatchers(HttpMethod.GET, Constants.API_URL + "/**").permitAll()
                         // управление пользователями только для ADMIN
                         .requestMatchers(Constants.API_URL + "/user/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, Constants.API_URL + "/purchase-request/*/status").hasAnyRole("ADMIN", "DIRECTOR")
+                        .requestMatchers(HttpMethod.PUT, Constants.API_URL + "/purchase-plan/*/status").hasAnyRole("ADMIN", "DIRECTOR")
                         // все остальные запросы (POST/PUT/DELETE) требуют ADMIN или MANAGER
                         .anyRequest().hasAnyRole("ADMIN", "MANAGER")
                 )

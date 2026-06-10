@@ -1,4 +1,6 @@
 spring:
+  profiles:
+    active: prod
   main:
     banner-mode: off
   application:
@@ -34,12 +36,16 @@ springdoc:
     operations-sorter: method
     tags-sorter: alpha
 
-logging:
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} - %msg%n:
   level:
     org.example: DEBUG
     org.springframework.web: INFO
     org.hibernate.SQL: WARN
+    org.example.Service: INFO
+    org.example.Repository: DEBUG
+
 
 jwt:
   secret-key: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
   expiration-time: 86400000
+
